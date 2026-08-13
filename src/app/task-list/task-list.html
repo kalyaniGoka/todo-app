@@ -1,0 +1,14 @@
+@if (tasks.length === 0) {
+  <p class="task-list__empty">{{ emptyMessage }}</p>
+} @else {
+  <div class="task-list">
+    @for (task of tasks; track trackById($index, task)) {
+      <app-task-item
+        [task]="task"
+        (edit)="edit.emit($event)"
+        (delete)="delete.emit($event)"
+        (statusChange)="statusChange.emit($event)"
+      />
+    }
+  </div>
+}

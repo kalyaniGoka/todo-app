@@ -1,0 +1,26 @@
+<article class="task-card" [class]="statusModifierClass(task.status)">
+  <header class="task-card__header">
+    <h3 class="task-card__title">{{ task.title }}</h3>
+    <span [class]="statusBadgeClass(task.status)">{{ task.status }}</span>
+  </header>
+
+  @if (task.description) {
+    <p class="task-card__description">{{ task.description }}</p>
+  }
+
+  <footer class="task-card__footer">
+    <label class="task-card__status-picker">
+      <span class="sr-only">Status</span>
+      <select (change)="onStatusSelected($event)">
+        @for (status of statuses; track status) {
+          <option [value]="status" [selected]="status === task.status">{{ status }}</option>
+        }
+      </select>
+    </label>
+
+    <div class="task-card__actions">
+      <button type="button" class="btn btn--secondary" (click)="onEditClick()">Edit</button>
+      <button type="button" class="btn btn--danger" (click)="onDeleteClick()">Delete</button>
+    </div>
+  </footer>
+</article>
